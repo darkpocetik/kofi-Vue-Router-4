@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 3 Plan Picker с Vuetify и Router</title>
+
+    <!-- 1. Иконки Material Design Icons -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <!-- 2. Стили библиотеки Vuetify 3 -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body>
+
+    <div id="app">
+        <v-app style="background-color: #dbe5e7;">
+            <v-main>
+                <v-container class="py-10" style="max-width: 500px;">
+                    
+                    <!-- НАВИГАЦИОННЫЕ КНОПКИ (Компоненты роутера) -->
+                    <div class="d-flex justify-center ga-4 mb-8">
+                        <v-btn to="/" variant="tonal" color="primary" prepend-icon="mdi-home">
+                            Главная
+                        </v-btn>
+                        <v-btn to="/about" variant="tonal" color="primary" prepend-icon="mdi-information">
+                            О нас
+                        </v-btn>
+                    </div>
+
+                    <!-- ЗАГОЛОВОК ПРИЛОЖЕНИЯ -->
+                    <div class="text-center mb-8">
+                        <h1 class="text-h3 font-weight-bold text-grey-darken-3 mb-2">Coffee Plans</h1>
+                        <p class="text-subtitle-1 text-grey-darken-1 lh-base">
+                            We travel the world to source the very best single origin coffee for you
+                        </p>
+                    </div>
+
+                    <!-- СЮДА ВСТАВЛЯЮТСЯ СТРАНИЦЫ (Вместо жестко прописанного plan-picker) -->
+                    <router-view></router-view>
+
+                </v-container>
+            </v-main>
+        </v-app>
+    </div>
+
+    <!-- Шаблон компонента "plan" (одна карточка) -->
+    <script type="text/x-template" id="plan-template">
+        <v-card 
+            :variant="selected ? 'outlined' : 'flat'"
+            :color="selected ? 'primary' : 'surface'"
+            :style="selected ? 'border-width: 3px;' : ''"
+            class="pa-6 cursor-pointer custom-plan-card"
+            elevation="1"
+            @click="select"
+        >
+            <v-card-title class="pa-0 text-body-1 font-weight-bold" :class="selected ? 'text-primary' : 'text-grey-darken-3'">
+                {{ name }}
+            </v-card-title>
+        </v-card>
+    </script>
+
+    <!-- Шаблон компонента "plan-picker" (главная страница со списком) -->
+    <script type="text/x-template" id="plan-picker-template">
+        <div>
+            <v-row dense direction="column" class="ga-4 mb-6">
+                <v-col v-for="plan in plans" :key="plan" cols="12">
+                    <plan
+                        :name="plan"
+                        :selected="plan === selectedPlan"
+                        @select="selectPlan"
+                    ></plan>
+                </v-col>
+            </v-row>
+            
+            <v-btn 
+                :disabled="!selectedPlan" 
+                color="primary" 
+                block 
+                size="large"
+                @click="goToDetails"
+            >
+                Продолжить
+            </v-btn>
+        </div>
+    </script>
+
+    <!-- Шаблон компонента "about-page" (страница "О нас") -->
+    <script type="text/x-template" id="about-template">
+        <v-card class="pa-6 text-center" elevation="1">
+            <v-icon icon="mdi-information-outline" size="48" color="primary" class="mb-3"></v-icon>
+            <v-card-title class="text-h5 font-weight-bold mb-2">О нашей компании</v-card-title>
+            <v-card-text class="text-body-1 text-grey-darken-1 lh-relaxed">
+                Мы обжариваем кофе небольшими батчами и закупаем зерна напрямую у фермеров.
+            </v-card-text>
+        </v-card>
+    </script>
+
+    <!-- Шаблон компонента "plan-detail" (страница успешного выбора) -->
+    <script type="text/x-template" id="plan-detail-template">
+        <v-card class="pa-6 text-center" elevation="2">
+            <v-icon icon="mdi-coffee" size="64" color="primary" class="mb-4"></v-icon>
+            <v-card-title class="text-h5 font-weight-bold mb-2">Вы выбрали тариф:</v-card-title>
+            <v-card-text class="text-h6 text-primary font-weight-bold mb-6">
+                {{ $route.params.id }}
+            </v-card-text>
+            <v-card-actions>
+                <v-btn variant="text" color="grey-darken-1" block @click="$router.push('/')">
+                    <v-icon icon="mdi-arrow-left" class="mr-2"></v-icon> Вернуться назад
+                </v-btn>
+            </v-card-actions>
+        </v-card>
+    </script>
+
+    <!-- СКРИПТЫ: Строгий порядок подключения для CDN-режима -->
+    <!-- 1. Ядро Vue 3 -->
+    <script src="https://unpkg.com"></script>
+    <!-- 2. Маршрутизатор Vue Router 4 -->
+    <script src="https://unpkg.com"></script>
+    <!-- 3. Библиотека компонентов Vuetify 3 -->
+    <script src="https://jsdelivr.net"></script>
+    <!-- 4. Файл вашей логики -->
+    <script src="app.js"></script>
+</body>
+</html>
